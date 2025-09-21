@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "AI Image Detector",
+  "version": "1.0",
+  "description": "Detects AI-generated images and filters them.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["*://*.facebook.com/*"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.facebook.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["tfjs_model/*"],
+      "matches": ["*://*.facebook.com/*"]
+    }
+  ]
+}

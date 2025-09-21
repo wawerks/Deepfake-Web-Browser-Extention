@@ -1,0 +1,6 @@
+.real-image {
+  border: 3px solid green !important;
+}
+.ai-generated {
+  border: 3px solid red !important;
+}
